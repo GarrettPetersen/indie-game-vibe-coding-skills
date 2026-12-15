@@ -120,6 +120,11 @@ Measure frame time by subsystem, not only average FPS. Keep hot-path work
 bounded: index spatial queries, cache stable layers, move expensive preparation
 off the frame, and match update frequency to gameplay need.
 
+When adding or changing a background worker, budget its retained state and
+peak memory during message cloning, reset, and recovery. Read the [worker
+memory checkpoints](references/architecture-checkpoints.md#worker-memory)
+when a worker handles simulation state, growing world data, or large assets.
+
 Keep generated artifacts reproducible. Source data and generation code are the
 authority; atlases, navigation tables, manifests, and catalogs must be
 rebuildable and validated against checked-in fingerprints or contracts.
