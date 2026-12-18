@@ -93,6 +93,10 @@ Validate at the load boundary before activating runtime state. Migrate old
 payloads through deterministic, idempotent steps, then validate the current
 schema and rebuild derived state.
 
+Keep lookups read-only with respect to durable state. Reconstruct unchanged
+procedural defaults from versioned generation inputs and persist gameplay
+changes and any history needed to resume them.
+
 Read [references/save-and-migration-contract.md](references/save-and-migration-contract.md)
 before changing persisted shape or meaning.
 

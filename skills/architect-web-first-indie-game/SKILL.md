@@ -120,6 +120,13 @@ Measure frame time by subsystem, not only average FPS. Keep hot-path work
 bounded: index spatial queries, cache stable layers, move expensive preparation
 off the frame, and match update frequency to gameplay need.
 
+For recurring local searches, use distance and eligibility to narrow candidates
+before reading simulation state, quoting prices, or finding paths. Reuse a
+spatial index when scanning the catalog itself becomes costly. Test the same
+local decision with a larger distant catalog and count expensive lookups. The
+selected result and lookup count should stay stable when the added candidates
+are ineligible.
+
 When adding or changing a background worker, budget its retained state and
 peak memory during message cloning, reset, and recovery. Read the [worker
 memory checkpoints](references/architecture-checkpoints.md#worker-memory)

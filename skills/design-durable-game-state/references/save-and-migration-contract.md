@@ -13,6 +13,12 @@ A current save should contain:
 Do not continue writing deprecated fields after migration. Avoid serializing
 rebuildable render state, caches, DOM/canvas objects, asset handles, or indexes.
 
+For a large procedural catalog, store its seed and generator version alongside
+records changed by gameplay. Preserve the baseline for existing saves when
+generation rules change. A lookup may memoize an answer in a rebuildable
+runtime cache. Create a durable record at the gameplay transition that first
+changes the generated state.
+
 ## Load pipeline
 
 1. Parse without activating the payload.
@@ -61,3 +67,8 @@ For each supported schema, keep a frozen representative fixture and verify:
 - current serialization contains no deprecated fields;
 - interrupted writes leave the previous save usable; and
 - the production build can start and resume the result.
+
+For sparse procedural state, survey a large catalog with a controlled clock and
+verify that the serialized record count stays unchanged. Then change one entry,
+save and reload, and verify that its change and the untouched entries both
+reconstruct correctly.
